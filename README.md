@@ -1,280 +1,57 @@
-# 🚀 DocuChat Pro - Advanced RAG System with Azure OpenAI
+# DocuChat Pro | Azure OpenAI Document RAG
 
-![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
-![LangChain](https://img.shields.io/badge/LangChain-Latest-green.svg)
-![Azure](https://img.shields.io/badge/Azure-OpenAI-0078D4.svg)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+**Document question-answering prototype using retrieval-augmented generation, Azure OpenAI and a Python API.**
 
-Um sistema RAG (Retrieval-Augmented Generation) completo e profissional para análise inteligente de documentos usando Azure OpenAI, LangChain/LangGraph, e bancos de dados vetoriais.
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-238636)
 
-## 🎯 Características Principais
+## Overview
 
-- ✅ **RAG Architecture**: Implementação completa de Retrieval-Augmented Generation
-- ✅ **Azure OpenAI Integration**: Integração nativa com Azure OpenAI Service
-- ✅ **Vector Database**: ChromaDB para armazenamento e busca vetorial eficiente
-- ✅ **LangChain/LangGraph**: Orquestração avançada de LLMs com agentes inteligentes
-- ✅ **Multi-Document Support**: Upload e processamento de PDF, DOCX, TXT
-- ✅ **SQL Database**: PostgreSQL para metadados e histórico de conversas
-- ✅ **Modern UI**: Interface React com Tailwind CSS
-- ✅ **RESTful API**: FastAPI backend com documentação automática
-- ✅ **Production Ready**: Docker, testes, CI/CD, monitoramento
+DocuChat Pro explores document ingestion, semantic retrieval and LLM-assisted analysis. The documented design combines LangChain/LangGraph workflows, ChromaDB vector retrieval, PostgreSQL metadata and a React interface. It targets PDF, DOCX and plain-text documents.
 
-## 🏗️ Arquitetura
+## Architecture
 
-```
-┌─────────────────┐
-│   React UI      │
-│  (Frontend)     │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│   FastAPI       │
-│   (Backend)     │
-└────────┬────────┘
-         │
-    ┌────┴─────────────────────┐
-    │                          │
-    ▼                          ▼
-┌─────────┐              ┌──────────┐
-│LangGraph│              │PostgreSQL│
-│ Agents  │              │ Metadata │
-└────┬────┘              └──────────┘
-     │
-     ├─────────┐
-     │         │
-     ▼         ▼
-┌─────────┐ ┌──────────┐
-│ChromaDB │ │Azure     │
-│Vectors  │ │OpenAI    │
-└─────────┘ └──────────┘
+```mermaid
+flowchart TD
+ A[React UI] --> B[FastAPI]
+ B --> C[LangGraph / LangChain]
+ B --> D[PostgreSQL metadata]
+ C --> E[ChromaDB retrieval]
+ C --> F[Azure OpenAI]
 ```
 
-## 📋 Requisitos Técnicos
+The diagram describes the repository's intended architecture; current end-to-end functionality and production readiness have not been independently validated.
 
-- Python 3.11+
-- Node.js 18+
-- Docker & Docker Compose
-- Azure OpenAI API Key
-- PostgreSQL 15+
+## Run locally
 
-## 🚀 Quick Start
-
-### 1. Clone o repositório
+Prerequisites: Python 3.11+, Node.js 18+, Docker Compose and your own Azure OpenAI credentials.
 
 ```bash
-git clone https://github.com/seu-usuario/docuchat-pro.git
+git clone https://github.com/jacquesbelmont/docuchat-pro.git
 cd docuchat-pro
-```
-
-### 2. Configure as variáveis de ambiente
-
-```bash
 cp .env.example .env
-# Edite .env com suas credenciais Azure OpenAI
+docker compose up -d
 ```
 
-### 3. Execute com Docker Compose
+Configure the environment file before starting the services. Never commit secrets or upload confidential documents to an unverified demo.
 
-```bash
-docker-compose up -d
-```
+The documented local endpoints are the frontend at http://localhost:3000, API docs at http://localhost:8000/docs, and health endpoint at http://localhost:8000/health.
 
-### 4. Acesse a aplicação
+## Repository structure
 
-- Frontend: http://localhost:3000
-- API Docs: http://localhost:8000/docs
-- API Health: http://localhost:8000/health
+- `src/` — API, agents, retrieval chains, vector store and database components.
+- `frontend/` — client application.
+- `tests/` — automated test code.
+- `docs/` — technical documentation.
+- `docker-compose.yml` — service orchestration.
 
-## 🛠️ Instalação Manual
+## Evaluation and limitations
 
-### Backend
+Review the tests and run them in an isolated environment before relying on the system. Document-grounded answer quality, access controls, migration behavior and deployment reliability require independent validation. The architecture is a portfolio prototype, not evidence of production operation.
 
-```bash
-# Criar ambiente virtual
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# ou
-venv\Scripts\activate  # Windows
+## License
 
-# Instalar dependências
-pip install -r requirements.txt
+[MIT](LICENSE).
 
-# Executar migrações
-alembic upgrade head
-
-# Iniciar servidor
-uvicorn src.api.main:app --reload
-```
-
-### Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-## 📚 Estrutura do Projeto
-
-```
-docuchat-pro/
-├── src/
-│   ├── agents/           # LangGraph agents
-│   │   ├── rag_agent.py
-│   │   └── document_analyzer.py
-│   ├── chains/           # LangChain chains
-│   │   ├── qa_chain.py
-│   │   └── summarization_chain.py
-│   ├── vectorstore/      # Vector database logic
-│   │   ├── chroma_store.py
-│   │   └── embeddings.py
-│   ├── database/         # SQL database
-│   │   ├── models.py
-│   │   └── crud.py
-│   └── api/              # FastAPI endpoints
-│       ├── main.py
-│       ├── routes/
-│       └── schemas/
-├── frontend/             # React application
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── services/
-│   └── package.json
-├── tests/                # Testes unitários e integração
-├── docs/                 # Documentação adicional
-├── docker-compose.yml
-├── Dockerfile
-└── requirements.txt
-```
-
-## 🔧 Funcionalidades Detalhadas
-
-### 1. Upload e Processamento de Documentos
-- Suporte para PDF, DOCX, TXT
-- Chunking inteligente com overlap
-- Extração de metadados
-- Processamento assíncrono
-
-### 2. Sistema RAG
-- Embeddings com Azure OpenAI (text-embedding-ada-002)
-- Busca semântica com ChromaDB
-- Re-ranking de resultados
-- Context augmentation
-
-### 3. Agentes LangGraph
-- **Document Analyzer Agent**: Análise profunda de documentos
-- **Q&A Agent**: Respostas contextualizadas
-- **Summary Agent**: Sumarização inteligente
-- **Multi-step reasoning**: Raciocínio em múltiplas etapas
-
-### 4. API Endpoints
-
-```python
-POST   /api/v1/documents/upload      # Upload documento
-GET    /api/v1/documents              # Listar documentos
-DELETE /api/v1/documents/{id}         # Deletar documento
-POST   /api/v1/chat                   # Chat com RAG
-GET    /api/v1/chat/history           # Histórico de conversas
-POST   /api/v1/analyze                # Análise de documento
-```
-
-## 📊 Tecnologias Utilizadas
-
-### Backend
-- **FastAPI**: Framework web assíncrono
-- **LangChain**: Orquestração de LLMs
-- **LangGraph**: Agentes com state management
-- **Azure OpenAI**: GPT-4 e text-embedding-ada-002
-- **ChromaDB**: Vector database
-- **PostgreSQL**: Banco relacional
-- **SQLAlchemy**: ORM
-- **Pydantic**: Validação de dados
-- **Alembic**: Migrações de banco
-
-### Frontend
-- **React 18**: UI framework
-- **TypeScript**: Type safety
-- **Tailwind CSS**: Styling
-- **Axios**: HTTP client
-- **React Query**: Data fetching
-- **React Router**: Navegação
-
-### DevOps
-- **Docker**: Containerização
-- **Docker Compose**: Orquestração
-- **pytest**: Testes
-- **GitHub Actions**: CI/CD
-- **Prometheus**: Métricas
-
-## 🧪 Testes
-
-```bash
-# Executar todos os testes
-pytest
-
-# Com coverage
-pytest --cov=src --cov-report=html
-
-# Testes específicos
-pytest tests/test_rag_agent.py -v
-```
-
-## 🔐 Segurança
-
-- Validação de entrada com Pydantic
-- Rate limiting
-- Autenticação JWT (opcional)
-- Sanitização de dados
-- CORS configurado
-- Secrets management com Azure Key Vault
-
-## 📈 Performance
-
-- Cache de embeddings
-- Conexão pool para banco de dados
-- Processamento assíncrono
-- Lazy loading de documentos
-- Compressão de respostas
-
-## 🤝 Contribuindo
-
-Contribuições são bem-vindas! Por favor:
-
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
-
-## 📝 Roadmap
-
-- [ ] Suporte para mais formatos (Excel, CSV)
-- [ ] Múltiplos vector stores (Pinecone, Weaviate)
-- [ ] Fine-tuning de embeddings
-- [ ] Suporte a múltiplos idiomas
-- [ ] Sistema de permissões
-- [ ] Analytics dashboard
-- [ ] Export de conversas
-- [ ] Integração com Microsoft Teams/Slack
-
-## 📄 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## 👤 Autor
-
-**Seu Nome**
-- GitHub: [@seu-usuario](https://github.com/seu-usuario)
-- LinkedIn: [Seu LinkedIn](https://linkedin.com/in/seu-perfil)
-
-## 🙏 Agradecimentos
-
-- Azure OpenAI pela API
-- LangChain pela framework incrível
-- Comunidade open-source
-
----
-
-⭐ Se este projeto foi útil, considere dar uma estrela!
+[Author: Jacques Belmont](https://github.com/jacquesbelmont)
